@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>👨‍💻 Employee Dashboard</h1>
+    <p>Create your performance goal</p>
+
+    <div class="card">
+
+        <input id="title" placeholder="Goal Title">
+        <input id="target" type="number" placeholder="Target">
+        <input id="weightage" type="number" placeholder="Weightage %">
+
+        <button onclick="addGoal()">➕ Add Goal</button>
+
+    </div>
+
+</div>
+
+<script>
+async function addGoal() {
+
+    let email = localStorage.getItem("email");
+
+    let data = {
+        email: email,
+        role: "employee",
+        title: document.getElementById("title").value,
+        target: document.getElementById("target").value,
+        weightage: document.getElementById("weightage").value
+    };
+
+    let res = await fetch("http://localhost:5000/api/goals", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    let result = await res.json();
+    alert(result.message);
+
+    document.getElementById("title").value = "";
+    document.getElementById("target").value = "";
+    document.getElementById("weightage").value = "";
+}
+</script>
+
+</body>
+</html>

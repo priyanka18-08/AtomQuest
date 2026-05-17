@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<div class="admin-page">
+
+    <h1>🧑‍💼 Admin Dashboard</h1>
+    <p>All Employee Goals Overview</p>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee Email</th>
+                    <th>Goal Title</th>
+                    <th>Target</th>
+                    <th>Weightage</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="data"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+async function load() {
+    let res = await fetch("http://localhost:5000/api/goals");
+    let data = await res.json();
+
+    let table = document.getElementById("data");
+    table.innerHTML = "";
+
+    data.forEach(g => {
+        table.innerHTML += `
+        <tr>
+            <td>${g.email}</td>
+            <td>${g.title}</td>
+            <td>${g.target}</td>
+            <td>${g.weightage}%</td>
+            <td class="${g.status.toLowerCase()}">${g.status}</td>
+        </tr>
+        `;
+    });
+}
+
+load();
+</script>
+
+</body>
+</html>

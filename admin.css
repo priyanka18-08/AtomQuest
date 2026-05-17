@@ -1,0 +1,31 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.admin-page {
+    text-align: center;
+    padding: 30px;
+    color: white;
+}
+
+table {
+    margin: auto;
+    width: 90%;
+    background: white;
+    border-collapse: collapse;
+    color: black;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #4a5568;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+}

@@ -1,0 +1,48 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Manager</title>
+     <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+
+<h2>Manager Dashboard</h2>
+
+<div id="goals"></div>
+
+<script>
+async function loadGoals() {
+    let res = await fetch("http://localhost:5000/api/goals");
+    let data = await res.json();
+
+    let container = document.getElementById("goals");
+    container.innerHTML = "";
+
+    data.forEach(g => {
+        container.innerHTML += `
+            <div style="border:1px solid black; padding:10px; margin:10px;">
+                <p><b>${g.title}</b></p>
+                <p>Status: ${g.status}</p>
+
+                <button onclick="updateStatus('${g._id}','Approved')">Approve</button>
+                <button onclick="updateStatus('${g._id}','Rejected')">Reject</button>
+            </div>
+        `;
+    });
+}
+
+async function updateStatus(id, status) {
+    await fetch("http://localhost:5000/api/goals/" + id, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status })
+    });
+
+    loadGoals();
+}
+
+loadGoals();
+</script>
+
+</body>
+</html>
